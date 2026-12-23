@@ -1,0 +1,17 @@
+[project]
+name = "easypfe-db-p0"
+version = "0.1.0"
+description = "easyPFE P0 Step 1 — PostgreSQL 16 schema, RLS, and SKIP LOCKED durable job queue"
+requires-python = ">=3.11"
+dependencies = [
+    "psycopg[binary]>=3.2,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
