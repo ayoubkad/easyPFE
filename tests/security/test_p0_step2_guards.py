@@ -23,32 +23,8 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from backend.app.config import ConfigurationError, Settings, validate_runtime_database_url  # noqa: E402
-from backend.app.db.pool import create_runtime_pool  # noqa: E402
-from backend.app.db.session import (  # noqa: E402
-    InvalidOwnerContextError,
-    SessionManager,
-    TransactionBoundaryError,
-    set_owner_local,
-)
-from backend.app.publishing.canonical_hash import compute_draft_hash  # noqa: E402
-from backend.app.publishing.service import (  # noqa: E402
-    ContradictoryApprovalError,
-    DraftHashMismatchError,
-    MissingApprovalError,
-    OwnerAutoApprovalError,
-    PublicationStateError,
-    PublishingService,
-)
-from backend.app.security.egress_policy import (  # noqa: E402
-    ConsentRecord,
-    EgressDeniedError,
-    EgressGuardedClient,
-    EgressPolicy,
-    InMemoryConsentStore,
-    MockOutboundProvider,
-)
-from backend.app.security.validation import (  # noqa: E402
+from core.config import ConfigurationError, Settings, validate_runtime_database_url  # noqa: E402
+from core.documents.validation import (  # noqa: E402
     FileSizeExceededError,
     FileValidationError,
     InvalidFilenameError,
@@ -57,7 +33,32 @@ from backend.app.security.validation import (  # noqa: E402
     validate_pdf_bytes,
     validate_pdf_stream,
 )
-from backend.app.storage.object_store import (  # noqa: E402
+from core.egress.egress_policy import (  # noqa: E402
+    ConsentRecord,
+    EgressDeniedError,
+    EgressGuardedClient,
+    EgressPolicy,
+    InMemoryConsentStore,
+    MockOutboundProvider,
+)
+from core.publishing.canonical_hash import compute_draft_hash  # noqa: E402
+from core.publishing.service import (  # noqa: E402
+    ContradictoryApprovalError,
+    DraftHashMismatchError,
+    MissingApprovalError,
+    OwnerAutoApprovalError,
+    PublicationStateError,
+    PublishingService,
+)
+from infrastructure.postgres.migrate import apply_migrations  # noqa: E402
+from infrastructure.postgres.pool import create_runtime_pool  # noqa: E402
+from infrastructure.postgres.session import (  # noqa: E402
+    InvalidOwnerContextError,
+    SessionManager,
+    TransactionBoundaryError,
+    set_owner_local,
+)
+from infrastructure.storage.object_store import (  # noqa: E402
     IntegrityError,
     LocalFilesystemObjectStore,
     S3ObjectStore,
@@ -65,7 +66,6 @@ from backend.app.storage.object_store import (  # noqa: E402
     build_approved_key,
     build_quarantine_key,
 )
-from db.migrate import apply_migrations  # noqa: E402
 
 MIGRATOR_DATABASE_URL = os.environ.get(
     "MIGRATOR_DATABASE_URL",

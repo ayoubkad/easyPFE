@@ -10,8 +10,8 @@ from datetime import datetime, timezone
 from typing import Any, Generic, Literal, Protocol, TypeVar
 from uuid import UUID
 
-from backend.app.config import DEFAULT_ALLOWED_EGRESS_PURPOSES, DEFAULT_EGRESS_POLICY_VERSION
-from backend.app.db.session import InvalidOwnerContextError, SessionManager, parse_owner_uuid
+from core.config import DEFAULT_ALLOWED_EGRESS_PURPOSES, DEFAULT_EGRESS_POLICY_VERSION
+from infrastructure.postgres.session import InvalidOwnerContextError, SessionManager, parse_owner_uuid
 
 logger = logging.getLogger("easypfe.security.egress_policy")
 

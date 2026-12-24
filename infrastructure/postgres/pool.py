@@ -6,7 +6,7 @@ import psycopg
 from psycopg.pq import TransactionStatus
 from psycopg_pool import ConnectionPool
 
-from backend.app.config import EXPECTED_RUNTIME_ROLE, Settings, validate_runtime_database_url
+from core.config import EXPECTED_RUNTIME_ROLE, Settings, validate_runtime_database_url
 
 
 class RuntimeRoleVerificationError(RuntimeError):

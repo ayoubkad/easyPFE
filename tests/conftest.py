@@ -15,7 +15,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from db.migrate import apply_migrations  # noqa: E402
+from infrastructure.postgres.migrate import apply_migrations  # noqa: E402
 
 MIGRATOR_DATABASE_URL = os.environ.get(
     "MIGRATOR_DATABASE_URL",

@@ -11,7 +11,7 @@ import unicodedata
 from pathlib import PurePosixPath
 from typing import BinaryIO
 
-from backend.app.config import DEFAULT_MAX_PDF_SIZE_BYTES
+from core.config import DEFAULT_MAX_PDF_SIZE_BYTES
 
 PDF_MAGIC_PREFIX = b"%PDF-"
 _PDF_HEADER_RE = re.compile(rb"^%PDF-[12]\.\d")

@@ -12,11 +12,11 @@ from uuid import UUID
 from psycopg import errors
 from psycopg.pq import TransactionStatus
 
-from backend.app.config import DEFAULT_EGRESS_POLICY_VERSION
-from backend.app.db.session import SessionManager, parse_owner_uuid, set_owner_local
-from backend.app.publishing.canonical_hash import canonicalize_draft_payload, compute_draft_hash
-from backend.app.security.egress_policy import redact_metadata_token
-from backend.app.storage.object_store import (
+from core.config import DEFAULT_EGRESS_POLICY_VERSION
+from core.egress.egress_policy import redact_metadata_token
+from core.publishing.canonical_hash import canonicalize_draft_payload, compute_draft_hash
+from infrastructure.postgres.session import SessionManager, parse_owner_uuid, set_owner_local
+from infrastructure.storage.object_store import (
     ObjectStore,
     StorageIntegrityError,
     build_approved_key,

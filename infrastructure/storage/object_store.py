@@ -19,9 +19,9 @@ import boto3
 from botocore.config import Config as BotoConfig
 from botocore.exceptions import ClientError
 
-from backend.app.config import DEFAULT_MAX_PDF_SIZE_BYTES
-from backend.app.db.session import parse_owner_uuid
-from backend.app.security.validation import sanitize_filename
+from core.config import DEFAULT_MAX_PDF_SIZE_BYTES
+from core.documents.validation import sanitize_filename
+from infrastructure.postgres.session import parse_owner_uuid
 
 _SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
 _APPROVED_KEY_RE = re.compile(r"^approved/([0-9a-fA-F-]{36})/([0-9a-f]{64})\.pdf$")
