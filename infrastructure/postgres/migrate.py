@@ -11,7 +11,7 @@ from pathlib import Path
 import psycopg
 
 DEFAULT_MIGRATOR_URL = "postgresql://app_migrator:localdev_migrator_pw@127.0.0.1:5432/easypfe"
-MIGRATIONS_DIR = Path(__file__).resolve().parent / "migrations"
+MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "migrations"
 
 
 def ensure_migrations_table(conn: psycopg.Connection) -> None:
